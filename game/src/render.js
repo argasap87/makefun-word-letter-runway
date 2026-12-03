@@ -121,7 +121,9 @@ function drawHud(ctx, world) {
   text(ctx, 'TIME', 640, 24, 15, C.muted, 800);
   text(ctx, `${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, '0')}`, 640, 54, 34, timeColor, 900);
   text(ctx, 'CHAIN', 890, 24, 15, C.muted, 800);
-  text(ctx, `x${Math.max(1, world.chain)}`, 890, 54, 30, world.chain >= 3 ? C.accent : '#ffffff', 900);
+  // HUD shows the chain banked so far (words locked in a row), matching the
+  // CHAIN banner at lock time; the next word scores one higher.
+  text(ctx, `x${Math.max(1, world.chain - 1)}`, 890, 54, 30, world.chain >= 3 ? C.accent : '#ffffff', 900);
   text(ctx, 'WORDS', 1010, 24, 15, C.muted, 800);
   text(ctx, String(world.wordsFound), 1010, 54, 30, '#ffffff', 900);
   // SEED pill — the twist, always visible.

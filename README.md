@@ -11,7 +11,7 @@ A fresh twist on wordplay (not Wordle, Scrabble, or a crossword): letters slide 
 ## Rules
 
 - **Spell words** of 3–7 letters from the tiles on the runway. Validity is checked against a curated list of 2,155 common English words (`game/src/words.js`).
-- **Score = letters² × chain multiplier.** The chain grows with each consecutive valid word and breaks on a failed lock (a word that isn't in the list) or when the round timer ends.
+- **Score = letters² × chain multiplier.** The chain grows with each consecutive valid word and breaks on a failed lock (a word that isn't in the list) or when the round timer ends. The HUD shows the chain banked so far (words locked in a row); the next word scores at one higher.
 - **The seed:** after every locked word, its last two letters are shown as the SEED and the next letters are biased toward words starting with those two letters (the seed letters themselves are guaranteed to arrive in the next wave).
 - **Miss:** a letter that crosses the finish line costs 5 points. Locking a word that isn't in the list shows "NOT A WORD" and resets the chain.
 - **Round:** 90 seconds. Words found, longest word, and best chain are shown on the game-over screen.
